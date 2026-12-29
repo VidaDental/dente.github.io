@@ -86,7 +86,7 @@ a {
   height: 47px;
 border-radius: 25px; }
   .form-control:active, .form-control:focus {
-    border-color: #f23a2e; }
+    border-color: #b89658; }
   .form-control:hover, .form-control:active, .form-control:focus {
     -webkit-box-shadow: none !important;
     box-shadow: none !important; }
