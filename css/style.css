@@ -983,7 +983,7 @@ border-radius: 25px; }
 
 .services {
     padding: 100px 40px;
-    background: #25282a;
+    background: var(--color-bg);
 }
 
 .services-header {
