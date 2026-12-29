@@ -1,0 +1,147 @@
+:root {
+  --accent: #b89658; /* Auriul exact din logo-ul VidaDental */
+  --dark: #2c2a29;   /* Antracit cald pentru text */
+  --bg: #faf7f2;     /* Crem foarte deschis pentru selecție și hover */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.vd-wrap {
+  display: flex;
+  gap: 30px;
+  max-width: 1140px;
+  margin: 20px auto;
+  align-items: flex-start;
+}
+
+/* Bara statică de categorii (stânga pe desktop) */
+#vd-nav {
+  position: sticky;
+  top: 100px;
+  width: 260px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  z-index: 10;
+}
+
+#vd-nav a {
+  display: block;
+  padding: 12px 18px;
+  color: var(--dark);
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+#vd-nav a.active,
+#vd-nav a:hover {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg);
+  font-weight: 700;
+}
+
+/* Zona principală cu tarife */
+#vd-list {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bara de căutare */
+#vd-search {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 25px;
+  border: 1px solid #e5dfd5;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+#vd-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(184, 150, 88, 0.2);
+}
+
+/* Secțiuni și rânduri de manopere */
+#vd-list section {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  margin-bottom: 30px;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+}
+
+#vd-list h3 {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.vd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0ece4;
+  font-size: 15px;
+  color: var(--dark);
+}
+
+.vd-row:last-child {
+  border-bottom: none;
+}
+
+.vd-row:hover {
+  background: var(--bg);
+}
+
+.vd-row b {
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* Adaptare pentru telefon mobil */
+@media (max-width: 768px) {
+  .vd-wrap {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #vd-nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    border-radius: 0;
+    border-bottom: 1px solid #e5dfd5;
+  }
+
+  #vd-nav a {
+    white-space: nowrap;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 14px;
+  }
+
+  #vd-nav a.active,
+  #vd-nav a:hover {
+    border-left-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+}
