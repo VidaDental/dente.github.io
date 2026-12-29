@@ -430,12 +430,12 @@ border-radius: 25px; }
       position: relative;
       color: #212529; }
       .site-mobile-menu .site-nav-wrap a:hover {
-        color: #f23a2e; }
+        color: #b9975b; }
     .site-mobile-menu .site-nav-wrap li {
       position: relative;
       display: block; }
       .site-mobile-menu .site-nav-wrap li.active > a {
-        color: #f23a2e; }
+        color: #b9975b; }
     .site-mobile-menu .site-nav-wrap .arrow-collapse {
       position: absolute;
       right: 0px;
@@ -676,7 +676,7 @@ border-radius: 25px; }
     display: block;
     border-radius: 50%;
     opacity: 1;
-    color: #f23a2e !important; }
+    color: #b9975b !important; }
     .site-block-half.site-block-video .image .play-button:hover {
       opacity: 1; }
     .site-block-half.site-block-video .image .play-button > span {
@@ -810,7 +810,7 @@ border-radius: 25px; }
         width: 80px;
         height: 4px;
         margin-top: -4px;
-        background: #f23a2e;
+        background: #b9975b;
         top: 0; }
       .block-12 .text .text-inner .heading {
         font-size: 20px;
@@ -833,7 +833,7 @@ border-radius: 25px; }
     display: block;
     border-radius: 50%;
     opacity: 1;
-    color: #f23a2e !important; }
+    color: #b9975b !important; }
     .block-16 figure .play-button:hover {
       opacity: 1; }
     .block-16 figure .play-button > span {
@@ -876,7 +876,7 @@ border-radius: 25px; }
   color: #999999; }
 
 .block-25 ul li a .meta {
-  color: #f23a2e; }
+  color: #b9975b; }
 
 .block-25 ul li a:hover img {
   opacity: .5; }
@@ -905,7 +905,7 @@ border-radius: 25px; }
     position: absolute;
     width: 30px;
     height: 30px;
-    background: #f23a2e;
+    background: #b9975b;
     border-radius: 50%;
     color: #fff; }
     .player .team-number > span {
