@@ -1,162 +1,80 @@
 const doctors = [
-  {
-    id: 1,
-    name: "Dr. Armand Dragon",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 2,
-    name: "Dr.",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 3,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 4,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 5,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 6,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 7,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 8,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 9,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  },
-  {
-    id: 10,
-    name: "",
-    specialty: "",
-    clinic: "",
-    image: "",
-    shortBio: "",
-    fullBio: ""
-  }
+  { id: 1, name: "", specialty: "", image: "", bio: "" },
+  { id: 2, name: "", specialty: "", image: "", bio: "" },
+  { id: 3, name: "", specialty: "", image: "", bio: "" },
+  { id: 4, name: "", specialty: "", image: "", bio: "" },
+  { id: 5, name: "", specialty: "", image: "", bio: "" },
+  { id: 6, name: "", specialty: "", image: "", bio: "" },
+  { id: 7, name: "", specialty: "", image: "", bio: "" },
+  { id: 8, name: "", specialty: "", image: "", bio: "" },
+  { id: 9, name: "", specialty: "", image: "", bio: "" },
+  { id: 10, name: "", specialty: "", image: "", bio: "" }
 ];
 
-const teamGrid = document.getElementById("teamGrid");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const doctorsWrapper = document.getElementById("doctorsWrapper");
 const modal = document.getElementById("doctorModal");
 const modalBody = document.getElementById("modalBody");
 const closeModal = document.getElementById("closeModal");
 
-// Afișare carduri medici
-function renderDoctors(filter = "all") {
-  if (!teamGrid) return;
-  teamGrid.innerHTML = "";
-
-  const filteredDoctors = filter === "all"
-    ? doctors
-    : doctors.filter(doc => doc.specialty === filter);
-
-  filteredDoctors.forEach(doc => {
-    const card = document.createElement("div");
-    card.className = "doctor-card";
-    card.innerHTML = `
-      <div class="doctor-img-wrapper">
+// 1. Generează slide-urile pentru cei 10 medici
+if (doctorsWrapper) {
+  doctors.forEach(doc => {
+    const slide = document.createElement("div");
+    slide.className = "swiper-slide";
+    slide.innerHTML = `
+      <div class="doctor-photo">
         <img src="${doc.image}" alt="${doc.name}">
-        ${doc.clinic ? `<span class="clinic-badge">${doc.clinic}</span>` : ""}
       </div>
-      <div class="doctor-info">
-        <div>
-          <div class="doctor-specialty">${doc.specialty}</div>
-          <h3 class="doctor-name">${doc.name}</h3>
-          <p class="doctor-bio">${doc.shortBio}</p>
-        </div>
-        <button class="btn-profile" onclick="openDoctorModal(${doc.id})">Vezi profilul</button>
+      <div class="doctor-caption">
+        <h3>${doc.name}</h3>
+        <p>${doc.specialty}</p>
       </div>
     `;
-    teamGrid.appendChild(card);
+    // La click pe cardul activ se deschide descrierea medicului
+    slide.addEventListener("click", () => {
+      if (slide.classList.contains("swiper-slide-active") && doc.bio) {
+        openDoctorModal(doc);
+      }
+    });
+    doctorsWrapper.appendChild(slide);
   });
 }
 
-// Filtrare la click pe butoane
-filterButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const activeBtn = document.querySelector(".filter-btn.active");
-    if (activeBtn) activeBtn.classList.remove("active");
-    btn.classList.add("active");
-    renderDoctors(btn.getAttribute("data-filter"));
-  });
+// 2. Pornește caruselul Swiper cu efect 3D pe un singur rând
+const swiper = new Swiper(".doctorsSwiper", {
+  effect: "coverflow",
+  grabCursor: true,
+  centeredSlides: true,
+  slidesPerView: "auto",
+  loop: true,
+  initialSlide: 2,
+  coverflowEffect: {
+    rotate: 0,
+    stretch: 35,
+    depth: 160,
+    modifier: 1.5,
+    slideShadows: false
+  },
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev"
+  }
 });
 
-// Deschidere modal profil medic
-function openDoctorModal(id) {
-  const doc = doctors.find(d => d.id === id);
-  if (!doc || !modal || !modalBody) return;
-
+// 3. Fereastră pop-up cu detalii
+function openDoctorModal(doc) {
+  if (!modal || !modalBody) return;
   modalBody.innerHTML = `
-    <span class="modal-spec">${doc.specialty}${doc.clinic ? ` • ${doc.clinic}` : ""}</span>
+    <span class="modal-spec">${doc.specialty}</span>
     <h3>${doc.name}</h3>
-    <p>${doc.fullBio}</p>
+    <p>${doc.bio}</p>
   `;
   modal.classList.add("open");
 }
 
-// Închidere modal
 if (closeModal && modal) {
   closeModal.addEventListener("click", () => modal.classList.remove("open"));
   modal.addEventListener("click", (e) => {
     if (e.target === modal) modal.classList.remove("open");
   });
 }
-
-// Inițializare la încărcarea paginii
-renderDoctors();
