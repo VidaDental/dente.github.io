@@ -1,5 +1,5 @@
 const doctors = [
-  { id: 1, name: "", specialty: "", image: "", bio: "" },
+  { id: 1, name: "Dr.Armand Dragon", specialty: "", image: "", bio: "" },
   { id: 2, name: "", specialty: "", image: "", bio: "" },
   { id: 3, name: "", specialty: "", image: "", bio: "" },
   { id: 4, name: "", specialty: "", image: "", bio: "" },
