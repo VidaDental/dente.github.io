@@ -10,7 +10,7 @@ const doctors = [
   },
   {
     id: 2,
-    name: "",
+    name: "Dr.",
     specialty: "",
     clinic: "",
     image: "",
