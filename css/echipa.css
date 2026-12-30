@@ -2,7 +2,7 @@
   position: relative;
   max-width: 1200px;
   margin: 40px auto;
-  padding: 20px 50px;
+  padding: 20px 0 10px;
   overflow: hidden;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
@@ -14,8 +14,9 @@
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-  padding: 30px calc(50% - 145px);
+  padding: 30px calc(50% - 140px);
   scrollbar-width: none;
+  cursor: grab;
 }
 
 .doctors-track::-webkit-scrollbar {
@@ -35,7 +36,7 @@
   cursor: pointer;
 }
 
-/* Medicul din centru (activ) este mai mare și luminos */
+/* Medicul din centru (activ) */
 .doc-card.active {
   transform: scale(1.06);
   opacity: 1;
@@ -75,25 +76,39 @@
   color: #6b7280;
 }
 
-/* Săgeți stânga / dreapta */
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: none;
-  background: #ffffff;
-  color: #102a63;
-  font-size: 18px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  z-index: 10;
+/* Bulinuțe mici sub carusel (stil Swiper) */
+.doctors-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  height: 20px;
 }
 
-.carousel-arrow.prev { left: 10px; }
-.carousel-arrow.next { right: 10px; }
+.doc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(0.75);
+}
+
+.doc-dot.near {
+  transform: scale(1);
+  background: #94a3b8;
+}
+
+.doc-dot.active {
+  width: 22px;
+  border-radius: 10px;
+  background: #102a63;
+  transform: scale(1);
+}
 
 /* Pop-up detalii medic */
 .modal-overlay {
@@ -107,7 +122,9 @@
   padding: 20px;
 }
 
-.modal-overlay.open { display: flex; }
+.modal-overlay.open {
+  display: flex;
+}
 
 .modal-content {
   background: #ffffff;
