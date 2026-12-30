@@ -123,10 +123,19 @@
         </div>
          </div>
 </div>
-<!-- Grid-ul cu cei 10 medici (se populează automat din echipa.js) -->
-<div class="team-grid" id="teamGrid"></div>
+<div class="doctors-slider-wrapper">
+  <div class="swiper doctorsSwiper">
+    <div class="swiper-wrapper" id="doctorsWrapper">
+      <!-- Cei 10 medici se generează automat din echipa.js -->
+    </div>
 
-<!-- FEREASTRĂ POP-UP (MODAL) PENTRU PROFIL MEDIC -->
+    <!-- Săgeți navigare -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</div>
+
+<!-- Pop-up detalii medic la click -->
 <div class="modal-overlay" id="doctorModal">
   <div class="modal-content">
     <button class="close-modal" id="closeModal">&times;</button>
