@@ -1,5 +1,5 @@
 const doctors = [
-  { id: 1, name: "Dr.Armand Dragon", specialty: "", image: "", bio: "" },
+  { id: 1, name: "", specialty: "", image: "", bio: "" },
   { id: 2, name: "", specialty: "", image: "", bio: "" },
   { id: 3, name: "", specialty: "", image: "", bio: "" },
   { id: 4, name: "", specialty: "", image: "", bio: "" },
@@ -12,16 +12,16 @@ const doctors = [
 ];
 
 const track = document.getElementById("doctorsTrack");
-const prevBtn = document.getElementById("prevDoc");
-const nextBtn = document.getElementById("nextDoc");
+const dotsContainer = document.getElementById("doctorsDots");
 const modal = document.getElementById("doctorModal");
 const modalBody = document.getElementById("modalBody");
 const closeModal = document.getElementById("closeModal");
 
 let currentIndex = 0;
 
-if (track) {
+if (track && dotsContainer) {
   doctors.forEach((doc, index) => {
+    // Creare card medic
     const card = document.createElement("div");
     card.className = "doc-card" + (index === 0 ? " active" : "");
     card.innerHTML = `
@@ -40,30 +40,52 @@ if (track) {
       }
     });
     track.appendChild(card);
+
+    // Creare bulinuță dedesubt
+    const dot = document.createElement("button");
+    dot.className = "doc-dot";
+    dot.setAttribute("aria-label", `Medic ${index + 1}`);
+    dot.addEventListener("click", () => goToSlide(index));
+    dotsContainer.appendChild(dot);
+  });
+
+  updateActiveUI(0);
+}
+
+function updateActiveUI(activeIdx) {
+  currentIndex = activeIdx;
+  const cards = document.querySelectorAll(".doc-card");
+  const dots = document.querySelectorAll(".doc-dot");
+
+  cards.forEach((c, i) => c.classList.toggle("active", i === activeIdx));
+
+  dots.forEach((d, i) => {
+    d.classList.remove("active", "near");
+    if (i === activeIdx) {
+      d.classList.add("active");
+    } else if (Math.abs(i - activeIdx) === 1) {
+      d.classList.add("near");
+    }
   });
 }
 
 function goToSlide(index) {
   const cards = document.querySelectorAll(".doc-card");
   if (!cards.length) return;
-  currentIndex = (index + cards.length) % cards.length;
-  cards.forEach((c, i) => c.classList.toggle("active", i === currentIndex));
-  cards[currentIndex].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  const target = (index + cards.length) % cards.length;
+  updateActiveUI(target);
+  cards[target].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }
 
-if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
-if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
-
-// Actualizează cardul activ la glisare cu degetul / mouse-ul
+// Sincronizare automată cu bulinuțele când glisezi cu degetul / mouse-ul
 if (track) {
   track.addEventListener("scroll", () => {
     const cards = document.querySelectorAll(".doc-card");
     const center = track.scrollLeft + track.offsetWidth / 2;
     cards.forEach((card, i) => {
       const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      if (Math.abs(center - cardCenter) < 150) {
-        currentIndex = i;
-        cards.forEach((c, j) => c.classList.toggle("active", j === i));
+      if (Math.abs(center - cardCenter) < 150 && currentIndex !== i) {
+        updateActiveUI(i);
       }
     });
   });
