@@ -1,95 +1,99 @@
-.doctors-slider-wrapper {
-  width: 100%;
+.doctors-carousel {
+  position: relative;
   max-width: 1200px;
   margin: 40px auto;
-  padding: 20px 0 50px;
-  position: relative;
+  padding: 20px 50px;
   overflow: hidden;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-.doctorsSwiper {
-  width: 100%;
-  padding: 30px 0;
-  overflow: visible;
+.doctors-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 30px calc(50% - 145px);
+  scrollbar-width: none;
 }
 
-.doctorsSwiper .swiper-slide {
-  width: 290px;
+.doctors-track::-webkit-scrollbar {
+  display: none;
+}
+
+.doc-card {
+  flex: 0 0 280px;
+  scroll-snap-align: center;
   background: #ffffff;
-  border-radius: 28px 28px 60px 28px;
+  border-radius: 26px 26px 55px 26px;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-  transition: all 0.4s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transform: scale(0.88);
+  opacity: 0.65;
+  transition: transform 0.35s ease, opacity 0.35s ease;
   cursor: pointer;
-  position: relative;
 }
 
-/* Umbră peste cardurile din lateral (neactive) */
-.doctorsSwiper .swiper-slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 25, 50, 0.35);
-  transition: opacity 0.4s ease;
-  pointer-events: none;
+/* Medicul din centru (activ) este mai mare și luminos */
+.doc-card.active {
+  transform: scale(1.06);
+  opacity: 1;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  z-index: 2;
 }
 
-/* Cardul din centru (activ) este luminos */
-.doctorsSwiper .swiper-slide-active::after {
-  opacity: 0;
-}
-
-.doctor-photo {
+.doc-photo {
   width: 100%;
-  height: 330px;
-  background-color: #e6e9ef;
-  overflow: hidden;
+  height: 310px;
+  background: #e6e9ef;
 }
 
-.doctor-photo img {
+.doc-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.doctor-caption {
-  padding: 20px 24px 24px;
-  background: #ffffff;
+.doc-info {
+  padding: 18px 22px 22px;
   text-align: left;
+  background: #ffffff;
 }
 
-.doctor-caption h3 {
-  margin: 0 0 6px;
-  font-size: 19px;
+.doc-info h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
   font-weight: 700;
   color: #14181d;
 }
 
-.doctor-caption p {
+.doc-info p {
   margin: 0;
   font-size: 14px;
   color: #6b7280;
-  line-height: 1.4;
 }
 
 /* Săgeți stânga / dreapta */
-.doctorsSwiper .swiper-button-next,
-.doctorsSwiper .swiper-button-prev {
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   width: 44px;
   height: 44px;
-  background: #ffffff;
   border-radius: 50%;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border: none;
+  background: #ffffff;
   color: #102a63;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  z-index: 10;
 }
 
-.doctorsSwiper .swiper-button-next::after,
-.doctorsSwiper .swiper-button-prev::after {
-  font-size: 18px;
-  font-weight: 700;
-}
+.carousel-arrow.prev { left: 10px; }
+.carousel-arrow.next { right: 10px; }
 
 /* Pop-up detalii medic */
 .modal-overlay {
@@ -103,9 +107,7 @@
   padding: 20px;
 }
 
-.modal-overlay.open {
-  display: flex;
-}
+.modal-overlay.open { display: flex; }
 
 .modal-content {
   background: #ffffff;
@@ -114,7 +116,6 @@
   width: 100%;
   padding: 30px;
   position: relative;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
 }
 
 .close-modal {
@@ -125,35 +126,4 @@
   border: none;
   font-size: 28px;
   cursor: pointer;
-  color: #555;
-}
-
-.modal-body h3 {
-  margin: 0 0 6px;
-  font-size: 24px;
-  color: #14181d;
-}
-
-.modal-body .modal-spec {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  color: #102a63;
-  margin-bottom: 15px;
-}
-
-.modal-body p {
-  margin: 0;
-  font-size: 15px;
-  color: #4b5563;
-  line-height: 1.6;
-}
-
-@media (max-width: 600px) {
-  .doctorsSwiper .swiper-slide {
-    width: 240px;
-  }
-  .doctor-photo {
-    height: 270px;
-  }
 }
