@@ -1,196 +1,106 @@
-.team-section {
-  padding: 60px 20px;
-  background-color: #f9f9fb;
-  color: #1e242b;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-}
-
-.team-section * {
-  box-sizing: border-box;
-}
-
-.team-section .container {
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-.team-header {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 40px;
-}
-
-.team-header .subtitle {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #c5a059;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-}
-
-.team-header h2 {
-  font-size: 36px;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 14px;
-  color: #14181d;
-}
-
-.team-header p {
-  color: #5f6975;
-  font-size: 16px;
-  margin: 0;
-}
-
-/* Butoane filtrare */
-.filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 40px;
-}
-
-.filter-btn {
-  background: #ffffff;
-  border: 1px solid #e0e3e8;
-  color: #333b45;
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background-color: #c5a059;
-  border-color: #c5a059;
-  color: #ffffff;
-}
-
-/* Grid Medici */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 28px;
-}
-
-.doctor-card {
-  background: #ffffff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.doctor-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
-}
-
-.doctor-img-wrapper {
-  position: relative;
+.doctors-slider-wrapper {
   width: 100%;
-  height: 290px;
-  background-color: #eceef2;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px 0 50px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.doctorsSwiper {
+  width: 100%;
+  padding: 30px 0;
+  overflow: visible;
+}
+
+.doctorsSwiper .swiper-slide {
+  width: 290px;
+  background: #ffffff;
+  border-radius: 28px 28px 60px 28px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Umbră peste cardurile din lateral (neactive) */
+.doctorsSwiper .swiper-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 25, 50, 0.35);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Cardul din centru (activ) este luminos */
+.doctorsSwiper .swiper-slide-active::after {
+  opacity: 0;
+}
+
+.doctor-photo {
+  width: 100%;
+  height: 330px;
+  background-color: #e6e9ef;
   overflow: hidden;
 }
 
-.doctor-img-wrapper img {
+.doctor-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
 }
 
-.doctor-card:hover .doctor-img-wrapper img {
-  transform: scale(1.04);
+.doctor-caption {
+  padding: 20px 24px 24px;
+  background: #ffffff;
+  text-align: left;
 }
 
-.clinic-badge {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  background: rgba(20, 24, 29, 0.82);
-  color: #ffffff;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-.doctor-info {
-  padding: 20px;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.doctor-specialty {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #c5a059;
-  margin-bottom: 6px;
-}
-
-.doctor-name {
+.doctor-caption h3 {
+  margin: 0 0 6px;
   font-size: 19px;
   font-weight: 700;
   color: #14181d;
-  margin-top: 0;
-  margin-bottom: 8px;
 }
 
-.doctor-bio {
+.doctor-caption p {
+  margin: 0;
   font-size: 14px;
-  color: #636d79;
-  margin-top: 0;
-  margin-bottom: 18px;
+  color: #6b7280;
+  line-height: 1.4;
 }
 
-.btn-profile {
-  width: 100%;
-  padding: 10px;
-  background: transparent;
-  border: 1.5px solid #c5a059;
-  color: #14181d;
-  font-weight: 600;
-  font-size: 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.25s ease;
+/* Săgeți stânga / dreapta */
+.doctorsSwiper .swiper-button-next,
+.doctorsSwiper .swiper-button-prev {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  color: #102a63;
 }
 
-.btn-profile:hover {
-  background: #c5a059;
-  color: #ffffff;
+.doctorsSwiper .swiper-button-next::after,
+.doctorsSwiper .swiper-button-prev::after {
+  font-size: 18px;
+  font-weight: 700;
 }
 
-/* Modal Profil Medic */
+/* Pop-up detalii medic */
 .modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   z-index: 9999;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
-
-.modal-overlay * {
-  box-sizing: border-box;
 }
 
 .modal-overlay.open {
@@ -199,13 +109,12 @@
 
 .modal-content {
   background: #ffffff;
-  border-radius: 16px;
-  max-width: 550px;
+  border-radius: 20px;
+  max-width: 500px;
   width: 100%;
   padding: 30px;
   position: relative;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  animation: teamModalFadeIn 0.25s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
 }
 
 .close-modal {
@@ -215,66 +124,36 @@
   background: none;
   border: none;
   font-size: 28px;
-  line-height: 1;
   cursor: pointer;
-  color: #555555;
-  transition: color 0.2s ease;
-}
-
-.close-modal:hover {
-  color: #14181d;
+  color: #555;
 }
 
 .modal-body h3 {
+  margin: 0 0 6px;
   font-size: 24px;
   color: #14181d;
-  margin-top: 0;
-  margin-bottom: 12px;
 }
 
 .modal-body .modal-spec {
-  color: #c5a059;
-  font-weight: 700;
-  font-size: 14px;
-  margin-bottom: 8px;
   display: block;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  color: #102a63;
+  margin-bottom: 15px;
 }
 
 .modal-body p {
-  color: #4a535e;
-  margin-top: 0;
-  margin-bottom: 12px;
+  margin: 0;
   font-size: 15px;
+  color: #4b5563;
   line-height: 1.6;
 }
 
-@keyframes teamModalFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Adaptare pentru ecrane mici (telefon) */
 @media (max-width: 600px) {
-  .team-section {
-    padding: 40px 15px;
+  .doctorsSwiper .swiper-slide {
+    width: 240px;
   }
-
-  .team-header h2 {
-    font-size: 28px;
-  }
-
-  .doctor-img-wrapper {
-    height: 260px;
-  }
-
-  .modal-content {
-    padding: 24px 20px;
+  .doctor-photo {
+    height: 270px;
   }
 }
