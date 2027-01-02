@@ -1433,7 +1433,7 @@ body, html {
   left: 0;
   width: 100%;
   background-color: #25282a;
-  color: white;
+  color: #d4b475;
   padding: 10px 0; /* Ajustează înălțimea barei aici */
   z-index: 9999;
   box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
